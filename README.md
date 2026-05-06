@@ -1,16 +1,50 @@
-# React + Vite
+# Product listing
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app that fetches products from a public API and shows them in a responsive card grid. Each card includes the image, title, short description, brand, category, price (USD), discount badge, rating, and stock status.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [React](https://react.dev/) 19
+- [Vite](https://vite.dev/) 8
+- Plain CSS (no UI framework)
 
-## React Compiler
+## What it does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. On load, requests product data from the FreeAPI **random products** endpoint.
+2. Parses the JSON response and reads the product array from `result.data.data`.
+3. Renders a grid of product cards. Thumbnails use `thumbnail`, with a fallback to the first entry in `images` when needed.
 
-## Expanding the ESLint configuration
+Expected fields per product (as returned by the API) include: `id`, `title`, `description`, `price`, `discountPercentage`, `rating`, `stock`, `brand`, `category`, `thumbnail`, and `images`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API
+
+- **Endpoint:** `https://api.freeapi.app/api/v1/public/randomproducts`
+- The app needs network access to load data. If the API is down or the response shape changes, the UI shows an error message.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints (usually `http://localhost:5173`).
+
+### Other scripts
+
+| Command        | Description              |
+| -------------- | ------------------------ |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Project structure
+
+- `src/App.jsx` — fetch logic and product grid UI
+- `src/App.css` — layout and card styles
+- `src/main.jsx` — app entry
+- `index.html` — HTML shell
+
+## License
+
+Private project (`"private": true` in `package.json`).
